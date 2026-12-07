@@ -8,19 +8,20 @@ Mã nguồn được công khai tại [BDTG/tfg-anvil-helper](https://github.com
 
 | Helper | TerraFirmaGreg Modern | Core | TFC tích hợp | Minecraft / Forge |
 |---|---|---|---|---|
-| **1.1.3 — stable, bản hiện tại** | **0.13.17** | **0.9.31** | **3.2.28** | 1.20.1 / 47.4.13 |
+| **1.1.4 — stable, bản hiện tại** | **0.13.19** | **0.9.36** | **3.2.28** | 1.20.1 / 47.4.13 |
+| [1.1.3](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.1.3) | 0.13.17 | 0.9.31 | 3.2.28 | 1.20.1 / 47.4.13 |
 | [1.1.0–1.1.2](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.1.2) | 0.13.16 | 0.9.30 | 3.2.28 | 1.20.1 / 47.4.13 |
 | **1.0.2 — ổn định, rèn tay** | **0.13.16** | **0.9.30** | **3.2.28** | 1.20.1 / 47.4.13 |
 | [1.0.1](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.0.1) | 0.13.15 | 0.9.29 | 3.2.25 | 1.20.1 / 47.4.13 |
 
-**Bản mới nhất (stable):** [v1.1.3](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.1.3). **Cho pack cũ 0.13.16:** [v1.1.2](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.1.2).
+**Bản mới nhất (stable):** v1.1.4. **Cho pack cũ 0.13.17:** [v1.1.3](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.1.3). **Cho pack 0.13.16:** [v1.1.2](https://github.com/BDTG/tfg-anvil-helper/releases/tag/v1.1.2).
 
 Mỗi bản helper khóa đúng phiên bản TFC đã được kiểm tra. Không dùng helper 1.0.1 trên TFG 0.13.16; không tự nới range để bỏ qua lỗi dependency. Không dùng lại helper 1.0.0 vì thiếu resource-pack metadata.
 
 ## Cài và dùng
 
 1. Tắt Minecraft; xóa JAR helper cũ nếu có để tránh trùng mod ID.
-2. Chép `tfg-anvil-helper-1.1.3-mc1.20.1.jar` từ Releases vào `minecraft/mods/` của instance **TerraFirmaGreg-Modern 0.13.17** trong PrismLauncher.
+2. Chép `tfg-anvil-helper-1.1.4-mc1.20.1.jar` từ Releases vào `minecraft/mods/` của instance **TerraFirmaGreg-Modern 0.13.19** trong PrismLauncher.
 3. Mở game, mở anvil, đặt phôi và chọn công thức.
 4. Đọc chuỗi thao tác **trái sang phải, trên xuống dưới**. Bước tiếp theo có **viền kép hồng tím đậm / đen**; nút tương ứng trên anvil cũng được đánh dấu. Viền không che biểu tượng hoặc tràn sang nút bên cạnh. Dòng **F8: tự rèn 1 phôi / hủy | H: ẩn / hiện** luôn nằm trên đầu bảng khi overlay hiện, kể cả sau khi rèn xong.
 5. **Tự bấm** nút rèn. Mod đọc lại trạng thái được TFC đồng bộ và tính lại khi work, target, luật hoặc lịch sử thay đổi. Bấm nhầm vẫn được tính lại từ trạng thái mới.
@@ -53,7 +54,7 @@ Sau khi rèn xong, helper có thể trở về thông báo chọn công thức: 
 
 ## Build offline trên Linux với PrismLauncher
 
-Cần **Python 3**, **JDK 17** và instance **TerraFirmaGreg-Modern 0.13.17** đã cài đủ dependency. Không phân phối kèm JAR Minecraft/Forge/TFC.
+Cần **Python 3**, **JDK 17** và instance **TerraFirmaGreg-Modern 0.13.19** đã cài đủ dependency. Không phân phối kèm JAR Minecraft/Forge/TFC.
 
 ```bash
 git clone https://github.com/BDTG/tfg-anvil-helper.git
@@ -61,7 +62,7 @@ cd tfg-anvil-helper
 python3 build.py
 ```
 
-Script dùng JDK 17 trong `PrismLauncher/java/java-runtime-gamma`, dependency theo metadata **Minecraft 1.20.1 + Forge 47.4.13**, và `TerraFirmaGreg-Core-Modern-0.9.31.jar` đã cài. Có thể đổi vị trí bằng `PRISM_ROOT`, `TFG_INSTANCE`, `JAVA_HOME`. Build không cần Gradle, tải SDK hoặc quyền root.
+Script dùng JDK 17 trong `PrismLauncher/java/java-runtime-gamma`, dependency theo metadata **Minecraft 1.20.1 + Forge 47.4.13**, và `TerraFirmaGreg-Core-Modern-0.9.36.jar` đã cài. Có thể đổi vị trí bằng `PRISM_ROOT`, `TFG_INSTANCE`, `JAVA_HOME`. Build không cần Gradle, tải SDK hoặc quyền root.
 
 Nguồn dùng tên runtime **SRG 1.20.1**, biên dịch trực tiếp ra production JAR, không phải development JAR còn cần remap. Muốn build bản cũ, checkout tag tương ứng và dùng đúng instance cũ theo bảng tương thích.
 
@@ -82,7 +83,7 @@ Nguồn dùng tên runtime **SRG 1.20.1**, biên dịch trực tiếp ra product
 - Oracle độc lập kiểm tra shortest/replay cho mọi target 0–150 của bốn recipe mẫu (905 solve calls trong toàn bộ suite validation).
 - Parser Minecraft đọc `pack.mcmeta`. Sau khi đóng gói, native ResourcePackInfo probe mở **JAR thành phẩm**, kiểm tra format 15 và cả hai asset ngôn ngữ.
 
-Kết quả 1.1.3 trong [`verification/build-1.1.3.log`](verification/build-1.1.3.log) và [`verification/compatibility-1.1.3.md`](verification/compatibility-1.1.3.md). Kết quả các bản trước được giữ riêng. Kết quả 1.0.2 vẫn được giữ riêng trong `verification/`. Đây là kết quả chạy local, **không phải GitHub Actions/CI**.
+Kết quả 1.1.4 trong `verification/build-1.1.4.log` và `verification/compatibility-1.1.4.md`. Kết quả 1.1.3 vẫn giữ riêng trong `verification/`, các bản trước cũng vậy. Kết quả 1.0.2 vẫn được giữ riêng trong `verification/`. Đây là kết quả chạy local, **không phải GitHub Actions/CI**.
 
 ### Lịch sử kiểm chứng — không trộn phiên bản
 
@@ -91,6 +92,7 @@ Kết quả 1.1.3 trong [`verification/build-1.1.3.log`](verification/build-1.1.
 
 ### Changelog
 
+- **1.1.4:** cập nhật target sang TFG 0.13.19 / Core 0.9.36; TFC vẫn 3.2.28 (Core 0.9.36 nhúng đúng TFC 3.2.28), MC 1.20.1 / Forge 47.4.13 không đổi. Không thay bộ giải, F8, DỪNG AUTO hay overlay. Bộ test chạy lại trên Core 0.9.36.
 - **1.1.3:** cập nhật target sang TFG 0.13.17 / Core 0.9.31; TFC vẫn 3.2.28, MC/Forge không đổi. Giữ nguyên bộ giải, F8 tự rèn, nút DỪNG AUTO và viền hồng tím.
 - **1.1.2:** thêm nút đỏ DỪNG AUTO / STOP AUTO có thể click khi đang tự rèn; không còn chỉ là dòng hướng dẫn phím. Hủy qua cùng bộ điều khiển, giữ khóa bước đang chờ và chặn click xuyên. Không thay solver, adapter rèn hay cơ chế F8.
 - **1.1.1:** hướng dẫn F8/H cố định trên đầu mọi bảng overlay thông thường; trạng thái không lặp lại phím tắt; đổi viền bước kế tiếp và nút native sang khung kép hồng tím `#FF2DA6` / đen, giữ nguyên vùng icon. Không thay solver hoặc bộ điều khiển tự rèn.
